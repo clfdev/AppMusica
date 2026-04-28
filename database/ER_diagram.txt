@@ -1,0 +1,53 @@
+DIAGRAMA ENTIDADE-RELACIONAMENTO (ER)
+=======================================
+
+    ┌──────────────────────┐
+    │      ARTISTAS        │
+    ├──────────────────────┤
+    │ PK  id     BIGINT    │
+    │     nome   VARCHAR   │
+    └──────────┬───────────┘
+               │ 1
+               │
+               │ N
+    ┌──────────┴───────────┐
+    │       ALBUNS         │
+    ├──────────────────────┤
+    │ PK  id          BIGINT   │
+    │     nome        VARCHAR  │
+    │     ano         INT      │
+    │ FK  artista_id  BIGINT   │ ──┐
+    └──────────┬───────────┘      │ ON DELETE CASCADE
+               │ 1                │ ON UPDATE CASCADE
+               │
+               │ N
+    ┌──────────┴───────────┐
+    │      MUSICAS         │
+    ├──────────────────────┤
+    │ PK  id        BIGINT     │
+    │     nome      VARCHAR    │
+    │     duracao   VARCHAR(10)│  ── formato "mm:ss" (ex: "3:45")
+    │ FK  album_id  BIGINT     │ ──┐
+    └──────────────────────┘      │ ON DELETE CASCADE
+                                  │ ON UPDATE CASCADE
+
+
+CARDINALIDADE
+=============
+
+  • Um ARTISTA pode ter VÁRIOS álbuns         (1:N)
+  • Um ÁLBUM pertence a UM artista (opcional) (N:1)
+  • Um ÁLBUM pode ter VÁRIAS músicas          (1:N)
+  • Uma MÚSICA pertence a UM álbum (opcional) (N:1)
+
+
+REGRAS DE INTEGRIDADE
+=====================
+
+  1. Excluir um artista CASCATEIA: apaga seus álbuns e
+     consequentemente as músicas desses álbuns.
+  2. Excluir um álbum CASCATEIA: apaga suas músicas.
+  3. O ano dos álbuns deve ser >= 1900 (CHECK constraint).
+  4. Os campos artista_id e album_id são NULLABLE: é
+     possível cadastrar um álbum sem artista, ou uma
+     música sem álbum (útil em estágio inicial de cadastro).

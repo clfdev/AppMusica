@@ -1,0 +1,219 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============ HEADER ============ */
+.app-header {
+  padding: 32px 48px 24px;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(10, 14, 12, 0.6);
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dim) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-bg);
+  box-shadow: var(--shadow-glow);
+  flex-shrink: 0;
+}
+
+.logo-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.logo-text h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+  background: linear-gradient(180deg, var(--color-text-primary) 0%, var(--color-text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ============ STATUS PILL ============ */
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  transition: all 0.3s var(--ease);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.status-online {
+  border-color: rgba(30, 215, 96, 0.3);
+  color: var(--color-accent);
+  background: rgba(30, 215, 96, 0.05);
+}
+
+.status-online .status-dot {
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+.status-offline {
+  border-color: rgba(255, 94, 94, 0.3);
+  color: var(--color-danger);
+  background: rgba(255, 94, 94, 0.05);
+}
+
+.status-offline .status-dot {
+  background: var(--color-danger);
+  box-shadow: 0 0 8px var(--color-danger);
+}
+
+.status-checking {
+  border-color: rgba(245, 184, 64, 0.3);
+  color: var(--color-warning);
+  background: rgba(245, 184, 64, 0.05);
+}
+
+.status-checking .status-dot {
+  background: var(--color-warning);
+  box-shadow: 0 0 8px var(--color-warning);
+}
+
+/* ============ ERROR BANNER ============ */
+.error-banner {
+  max-width: 1600px;
+  margin: 16px auto 0;
+  padding: 14px 20px;
+  background: rgba(255, 94, 94, 0.08);
+  border: 1px solid rgba(255, 94, 94, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: calc(100% - 96px);
+}
+
+.btn-retry {
+  padding: 6px 14px;
+  background: var(--color-danger);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+
+.btn-retry:hover {
+  background: var(--color-danger-hover);
+  transform: translateY(-1px);
+}
+
+/* ============ MAIN ============ */
+.app-main {
+  flex: 1;
+  padding: 48px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ============ FOOTER ============ */
+.app-footer {
+  padding: 24px 48px;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .app-main {
+    padding: 32px 24px;
+  }
+  .app-header {
+    padding: 24px;
+  }
+  .header-content {
+    flex-wrap: wrap;
+  }
+  .error-banner {
+    width: calc(100% - 48px);
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-text h1 {
+    font-size: 1.4rem;
+  }
+  .app-header {
+    padding: 20px 16px;
+  }
+  .app-main {
+    padding: 24px 16px;
+  }
+  .error-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    width: calc(100% - 32px);
+  }
+}
