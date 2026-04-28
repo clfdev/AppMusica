@@ -118,6 +118,7 @@
 **/application-prod.properties
 **/secrets.properties
 **/.env.db
+**/application-mysql.properties
 
 # Mantemos APENAS o arquivo de exemplo (sem credenciais reais)
 !**/application-mysql-db4free.example.properties
